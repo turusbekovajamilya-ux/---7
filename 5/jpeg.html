@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>BellaCare — Нежный Luxe</title>
+<style>
+:root{
+  --bg: #fff8fb;
+  --panel: #fff;
+  --muted: #8b7b84;
+  --accent: #d67aa6;
+  --accent-soft: #f6d7e6;
+  --gold: #d4af37;
+  --card-shadow: 0 8px 30px rgba(139,123,132,0.08);
+  --radius: 14px;
+  --glass: rgba(255,255,255,0.6);
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:#2b2b2b;
+  padding:28px;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* ——— Снежинки ——— */
+.snow-container{
+  pointer-events:none;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  overflow:hidden;
+}
+.snowflake{
+  position:absolute;
+  top:-10%;
+  user-select:none;
+  display:inline-block;
+  will-change: transform, opacity;
+}
+.snow-inner{
+  display:inline-block;
+  animation: sway 4s ease-in-out infinite alternate;
+}
+@keyframes fall {
+  0%   { top: -10%; opacity:0.95; }
+  10%  { opacity:1; }
+  100% { top: 110%; opacity:0.9; }
+}
+@keyframes sway {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(20px); }
+}
+.snow-small{ font-size:12px; opacity:.7; }
+.snow-medium{ font-size:18px; opacity:.9; }
+.snow-large{ font-size:26px; opacity:.95; }
+</style>
+</head>
+<body>
+
+<!-- ❄ Контейнер для снежинок -->
+<div class="snow-container" id="snowContainer" aria-hidden="true"></div>
+
+<h1>BellaCare — Нежный Luxe</h1>
+<p>Ваш текст и весь остальной контент страницы…</p>
+
+<script>
+(function createSnow(){
+  const container = document.getElementById('snowContainer');
+  const flakesCount = 22;
+  const chars = ['❄','✻','✼','❅'];
+  function rand(min,max){return Math.random()*(max-min)+min;}
+
+  function spawn(){
+    const outer = document.createElement('div');
+    outer.className = 'snowflake';
+    const inner = document.createElement('div');
+    inner.className = 'snow-inner';
+    const sizeClass = (Math.random()<0.33)?'snow-large':
+                      (Math.random()<0.66?'snow-medium':'snow-small');
+    inner.classList.add(sizeClass);
+    inner.textContent = chars[Math.floor(Math.random()*chars.length)];
+    outer.appendChild(inner);
+
+    outer.style.left = rand(0,100) + '%';
+    outer.style.animation = `fall ${rand(8,20)}s linear`;
+    outer.style.animationDelay = rand(0,6) + 's';
+    inner.style.animationDuration = rand(3,6) + 's';
+
+    outer.addEventListener('animationend',()=>{
+      outer.remove();
+      spawn();
+    });
+    container.appendChild(outer);
+  }
+
+  for(let i=0;i<flakesCount;i++) spawn();
+})();
+</script>
+
+</body>
+</html>
+
+:root{
+  --bg: #fff8fb;
+  --panel: #fff;
+  --muted: #8b7b84;
+  --accent: #d67aa6;        /* насыщенный розовый акцент */
+  --accent-soft: #f6d7e6;   /* нежный розовый фон */
+  --gold: #d4af37;
+  --card-shadow: 0 8px 30px rgba(139,123,132,0.08);
+  --radius: 14px;
+  --glass: rgba(255,255,255,0.6);
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:#2b2b2b;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  padding:28px;
+}
+
+/* Header */
+.header{
+  background:linear-gradient(135deg, var(--accent), #ffb3d1);
+  color:white;padding:44px;border-radius:18px;box-shadow:var(--card-shadow);
+  text-align:center;margin-bottom:20px;
+}
+.header h1{margin:0;font-size:34px;letter-spacing:1px}
+.header p{margin:8px 0 0;color:rgba(255,255,255,0.95)}
+
+/* Top nav */
+.topbar{display:flex;gap:12px;justify-content:center;margin:16px 0}
+.topbar button{background:transparent;border:1px solid transparent;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:600;color:var(--accent)}
+.topbar button:hover{background:var(--accent-soft);border-color:var(--accent)}
+
+/* Layout */
+.container{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:420px 1fr;gap:24px;align-items:start}
+
+/* Left column: services list */
+.left{
+  position:relative;
+}
+.services{
+  display:flex;flex-direction:column;gap:12px;
+  max-height:78vh;overflow:auto;padding-right:6px;
+}
+.service-card{
+  background:var(--panel);border-radius:12px;padding:16px;border:1px solid rgba(0,0,0,0.04);
+  box-shadow:var(--card-shadow);cursor:pointer;transition:transform .18s ease, box-shadow .18s;
+  display:flex;gap:12px;align-items:flex-start;
+}
+.service-card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(0,0,0,0.08)}
+.service-left{width:56px;height:56px;border-radius:10px;background:linear-gradient(180deg,var(--accent-soft),#fff);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--accent);flex-shrink:0}
+.service-title{font-weight:700;color:#2b2b2b;margin:0}
+.service-sub{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* Right column: main content */
+.main{
+  display:flex;flex-direction:column;gap:22px;
+}
+
+/* Detail panel (expands under selected service) */
+.detail-panel{
+  background:linear-gradient(180deg,#ffffff,#fff6fb);
+  border-radius:12px;padding:18px;border:1px solid rgba(214,122,166,0.08);
+  box-shadow:var(--card-shadow);
+}
+.detail-panel h3{margin:0;color:var(--accent)}
+.options{margin-top:12px;display:grid;gap:10px}
+
+/* option row */
+.opt-row{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.04);background:#fff}
+.opt-left{font-weight:600}
+.opt-right{font-weight:700;color:var(--accent)}
+
+.small{font-size:13px;color:var(--muted)}
+
+/* booking form */
+.booking{
+  background:var(--panel);padding:18px;border-radius:12px;border:1px solid rgba(0,0,0,0.04);box-shadow:var(--card-shadow);
+}
+.booking h4{margin:0 0 8px;color:var(--accent)}
+.booking label{display:block;font-size:13px;margin-top:10px;color:#5b5159}
+.booking input[type="text"], .booking input[type="date"], .booking input[type="time"], .booking select, .booking textarea{
+  width:100%;padding:10px;border-radius:8px;border:1px solid #e9dbe3;margin-top:6px;background:#fff;
+}
+.booking .btn{
+  margin-top:14px;background:var(--accent);color:white;border:none;padding:12px 16px;border-radius:10px;font-weight:700;cursor:pointer;
+}
+.booking .btn:hover{opacity:0.95}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.gallery .card{background:#fff;border-radius:10px;padding:10px;text-align:center;border:1px solid rgba(0,0,0,0.03)}
+.gallery img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+
+/* reviews */
+.reviews{display:grid;gap:12px}
+.review{background:#fff;padding:14px;border-radius:10px;border:1px solid rgba(0,0,0,0.03)}
+
+/* admin */
+.admin{background:#fff;padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,0.03)}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{padding:8px;border-bottom:1px solid #f0eef0;font-size:14px}
+
+/* modal for full service detail */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;z-index:2000}
+.modal{width:100%;max-width:680px;border-radius:12px;padding:20px;background:linear-gradient(180deg,#fff,#fff6fb);box-shadow:0 20px 60px rgba(0,0,0,0.35);border:1px solid rgba(214,122,166,0.08)}
+.modal h2{margin:0;color:var(--accent)}
+.modal .close{position:absolute;right:18px;top:12px;background:transparent;border:none;font-size:22px;color:var(--muted);cursor:pointer}
+
+/* responsive */
+@media (max-width:980px){
+  .container{grid-template-columns:1fr; padding-bottom:40px}
+  .left{order:2}
+  .main{order:1}
+}
+</style>
+</head>
+  <body background:url(маник.jpeg)></body>
+
+<div class="header">
+  <h1>BellaCare</h1>
+  <p>Нежный luxe — широкий выбор премиум-услуг</p>
+</div>
+
+<div class="topbar" style="justify-content:flex-end;max-width:1100px;margin:0 auto;">
+  <button onclick="toggleAdminPanel()" style="border-radius:10px;padding:8px 12px;background:#fff;border:1px solid rgba(214,122,166,0.18);font-weight:700;color:var(--accent)">Админ</button>
+</div>
+
+<div class="container">
+
+  <!-- LEFT: Services -->
+  <aside class="left">
+    <div style="margin-bottom:10px;color:var(--muted);font-weight:600">Услуги — нажмите, чтобы посмотреть варианты</div>
+    <div class="services" id="servicesList">
+
+      <!-- Service items generated by JS -->
+      <!-- Template:
+      <div class="service-card" data-id="manicure" onclick="openService('manicure')">
+        <div class="service-left">💅</div>
+        <div>
+          <div class="service-title">Маникюр</div>
+          <div class="service-sub">от 700 сом — классический, шлак, дизайн</div>
+        </div>
+      </div>
+      -->
+    </div>
+  </aside>
+
+  <!-- RIGHT: Main content -->
+  <main class="main">
+
+    <!-- Detail / Options panel (changes based on selected service) -->
+    <div id="detailWrapper" class="detail-panel" style="display:none">
+      <h3 id="detailTitle">Название услуги</h3>
+      <div id="detailDesc" class="small" style="margin-top:8px">Описание...</div>
+
+      <div id="optionsArea" class="options"></div>
+
+      <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" style="background:var(--gold);color:#000;padding:10px 14px;border-radius:10px;border:none;font-weight:700" onclick="addToBooking()">Выбрать и открыть форму записи</button>
+        <button onclick="closeDetail()" style="background:transparent;border:1px solid rgba(214,122,166,0.12);padding:10px 12px;border-radius:10px;color:var(--accent)">Закрыть</button>
+        <div id="priceSummary" style="margin-left:auto;font-weight:800;color:var(--accent);"></div>
+      </div>
+    </div>
+
+    <!-- Booking card -->
+    <section class="booking" id="bookingCard">
+      <h4>Забронировать услугу</h4>
+      <form id="bookingForm">
+        <label>Имя</label>
+        <input id="clientName" type="text" required placeholder="Ваше имя">
+
+        <label>Выбранная услуга</label>
+        <input id="chosenService" type="text" readonly placeholder="Выберите услугу слева или в списке">
+
+        <label>Детали (опции)</label>
+        <textarea id="chosenDetails" rows="2" placeholder="Автозаполнение при выборе опций..." readonly></textarea>
+
+        <label>Дата</label>
+        <input id="date" type="date" required>
+
+        <label>Время</label>
+        <input id="time" type="time" required>
+
+        <button class="btn" type="submit">Подтвердить запись</button>
+      </form>
+    </section>
+
+    <!-- Gallery (Before/After) -->
+    <section style="margin-top:18px">
+      <h3 style="margin:0 0 12px;color:var(--accent)">До и После</h3>
+      <div class="gallery" id="gallery">
+        <div class="card"><strong>Маникюр</strong>
+          <img src="маник2.jpeg" alt="маник2.jpeg"><img src="маник 1.jpeg" alt="маник 1.jpeg"></div>
+        <div class="card"><strong>Педикюр</strong>
+          <img src="Чистый педикюр гигиенический педикюр.jpeg" alt="">
+          <img src="педикюр 👣.jpeg" alt=""></div>
+        <div class="card"><strong>Перманент</strong>
+          <img src="загрузка (1).jpeg" alt="">
+          <img src="загрузка (3).jpeg" alt=""></div>
+        <div class="card"><strong>Массаж </strong> 
+          <img src="массаж.jpeg" alt=""> 
+          <img src="Soins by Clarins.jpeg" alt=""></div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section style="margin-top:18px">
+      <h3 style="margin:0 0 12px;color:var(--accent)">Отзывы</h3>
+      <div class="reviews" id="reviews">
+        <div class="review">«Делал депиляцию глубокого бикини в этом салоне!Сходил на пляж, все чеченцы были моими, Очень советую!!! » — <strong>Алиев Шамиль</strong></div>
+        <div class="review">«Маникюр идеален — держится долго.» — <strong>Алина К.</strong></div>
+        <div class="review">«Перманент бровей — супер натурально.» — <strong>Марина Л.</strong></div>
+        <div class="review">« Сходил на тайский массаж.Массаж снял всю усталость.» — <strong>Рустам Б.</strong></div>
+      </div>
+    </section>
+
+    <!-- Admin panel (hidden) -->
+    <section id="adminPanel" class="admin" style="margin-top:18px;display:none">
+      <h3 style="margin-top:0;color:var(--accent)">Админ — записи</h3>
+      <table class="table" id="bookingsTable">
+        <thead><tr><th>Имя</th><th>Услуга</th><th>Детали</th><th>Дата</th><th>Время</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div style="margin-top:10px;text-align:right">
+        <button onclick="clearBookings()" style="background:transparent;border:1px solid rgba(214,122,166,0.12);padding:8px 10px;border-radius:8px;color:var(--accent)">Очистить записи</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Modal fallback (full details) -->
+<div id="modalOverlay" class="modal-overlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="close" onclick="closeModal()">✕</button>
+    <h2 id="modalTitle">Название</h2>
+    <div id="modalContent" style="margin-top:10px;color:#5b5056"></div>
+    <div style="margin-top:16px;text-align:right">
+      <button onclick="closeModal()" style="background:var(--accent);color:#fff;padding:10px 14px;border-radius:8px;border:none;font-weight:700">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== Data model for services and options =====
+const SERVICES = {
+  manicure: {
+    id:'manicure', icon:'💅', title:'Маникюр',
+    subtitle:'Японский, Шлак, Дизайн, Наращивание',
+    description:'Полный спектр маникюрных услуг — от ухода до сложного дизайна.',
+    options: [
+      {code:'man_japan', label:'Японский маникюр', price:1200},
+      {code:'man_shellac', label:'Шеллак', price:900},
+      {code:'man_design', label:'Дизайн (1 ноготь)', price:150},
+      {code:'man_extension', label:'Наращивание ногтей', price:1600}
+    ],
+    selectType: 'multiple' // can choose multiple (e.g., шеллак + дизайн)
+  },
+
+  pedicure: {
+    id:'pedicure', icon:'🦶', title:'Педикюр',
+    subtitle:'Классический, аппаратный, SPA-уход',
+    description:'Уход за стопами и ногтями, SPA-процедуры для релаксации.',
+    options: [
+      {code:'ped_basic', label:'Классический педикюр', price:900}
+    ],
+    selectType: 'single'
+  },
+
+  lashes: {
+    id:'lashes', icon:'👁️', title:'Наращивание ресниц',
+    subtitle:'Классика, Комфортный объём, Объём 3D–6D',
+    description:'Подбор изгиба и длины, создание естественного либо яркого эффекта.',
+    options:[
+      {code:'lash_classic', label:'Классика', price:1200},
+      {code:'lash_2d', label:'2D', price:1500},
+      {code:'lash_3d', label:'3D', price:2000},
+      {code:'lash_6d', label:'6D', price:2800}
+    ],
+    selectType:'single'
+  },
+
+  botox: {
+    id:'botox', icon:'💋', title:'Ботокс (губы / подбородок)',
+    subtitle:'Выбор препаратов и анестезии',
+    description:'Коррекция контура и уменьшение морщин при помощи ботулотоксина.',
+    options: [
+      // We'll present as two targets: губы and подбородок will be separate choices in UI
+    ],
+    selectType:'complex' // special handling: choose target + product + anesthesia
+  },
+
+  depilation: {
+    id:'depilation', icon:'🕊️', title:'Депиляция',
+    subtitle:'Воск / шугаринг — зоны на выбор',
+    description:'Бережная депиляция воском или шугарингом. Выберите зоны.',
+    options:[
+      {code:'dep_underarms', label:'Подмышки', price:250},
+      {code:'dep_legs', label:'Ноги (полностью)', price:800},
+      {code:'dep_back', label:'Спина', price:600},
+      {code:'dep_bikini', label:'Бикини', price:700},
+      {code:'dep_face', label:'Лицо', price:200}
+    ],
+    selectType:'multiple' // multiple zones
+  },
+
+  permanent: {
+    id:'permanent', icon:'🎨', title:'Перманент',
+    subtitle:'Губы, брови, татуаж',
+    description:'Перманентный макияж различных зон с индивидуальным подбором техники.',
+    options:[
+      {code:'perm_lips', label:'Губы', price:2500},
+      {code:'perm_brows', label:'Брови (микроблейдинг/пудра)', price:2200},
+      {code:'perm_browtattoo', label:'Татуаж бровей', price:3000}
+    ],
+    selectType:'single'
+  },
+
+  massage: {
+    id:'massage', icon:'💆', title:'Массаж',
+    subtitle:'Различные техники, выбор времени и масел',
+    description:'Массаж для расслабления, антицеллюлитный или лечебный. Выберите параметры.',
+    options:[
+      {code:'mass_relax', label:'Расслабляющий', basePrice:1000},
+      {code:'mass_anticel', label:'Антицеллюлитный', basePrice:1200},
+      {code:'mass_ther', label:'Лечебный', basePrice:1500}
+    ],
+    durations:[{hours:1,mult:1},{hours:2,mult:1.8}],
+    oils:[
+      {code:'oil_basic',label:'Обычное масло', add:0},
+      {code:'oil_aroma',label:'Аромамасло', add:300},
+      {code:'oil_premium',label:'Премиум-масло', add:600}
+    ],
+    selectType:'massage' // special
+  },
+
+  vip: {
+    id:'vip', icon:'🌟', title:'VIP-услуги',
+    subtitle:'Персональные программы',
+    description:'Индивидуальные премиальные пакеты (цены по запросу).',
+    options:[],
+    selectType:'single'
+  }
+};
+
+// For botox, products and anesthesia options:
+const BOTOX_PRODUCTS = [
+  {code:'botx_basic',label:'Препарат A (стандарт)', priceGub:2000, priceChin:1800},
+  {code:'botx_pro',label:'Препарат B (премиум)', priceGub:3200, priceChin:2900}
+];
+const ANESTHESIA = [
+  {code:'ane_none',label:'Без анестезии', add:0},
+  {code:'ane_local',label:'Местная анестезия (крем)', add:400},
+  {code:'ane_premium',label:'Премиум анестезия (инъекция)', add:900}
+];
+
+// ===== Render services list =====
+const servicesListEl = document.getElementById('servicesList');
+Object.values(SERVICES).forEach(s=>{
+  const div = document.createElement('div');
+  div.className = 'service-card';
+  div.dataset.id = s.id;
+  div.onclick = ()=> openService(s.id);
+  div.innerHTML = `
+    <div class="service-left">${s.icon||'✨'}</div>
+    <div>
+      <div class="service-title">${s.title}</div>
+      <div class="service-sub">${s.subtitle}</div>
+    </div>
+  `;
+  servicesListEl.appendChild(div);
+});
+
+// State for current selection
+let currentService = null;
+let selectionState = {}; // will store selected options & computed price
+
+// Elements
+const detailWrapper = document.getElementById('detailWrapper');
+const detailTitle = document.getElementById('detailTitle');
+const detailDesc = document.getElementById('detailDesc');
+const optionsArea = document.getElementById('optionsArea');
+const priceSummary = document.getElementById('priceSummary');
+const chosenServiceInput = document.getElementById('chosenService');
+const chosenDetailsInput = document.getElementById('chosenDetails');
+
+// Open service: show detail panel populated based on service type
+function openService(id){
+  const svc = SERVICES[id];
+  if(!svc) return;
+  // If clicking same service again -> toggle close
+  if(currentService === id){
+    closeDetail();
+    return;
+  }
+  currentService = id;
+  selectionState = {serviceId:id, options:[], extra:{}};
+  detailTitle.textContent = svc.title;
+  detailDesc.textContent = svc.description;
+  optionsArea.innerHTML = '';
+  priceSummary.textContent = '';
+
+  // Build UI per selectType
+  if(svc.selectType === 'multiple' || svc.selectType === 'single'){
+    // show checkboxes (multiple) or radios (single)
+    svc.options.forEach(opt=>{
+      const row = document.createElement('div');
+      row.className = 'opt-row';
+      const left = document.createElement('div');
+      left.className = 'opt-left';
+      left.textContent = opt.label;
+      const right = document.createElement('div');
+      right.className = 'opt-right';
+      right.textContent = `${opt.price} сом`;
+      const input = document.createElement('input');
+      input.type = svc.selectType === 'multiple' ? 'checkbox' : 'radio';
+      input.name = svc.id+'_opts';
+      input.value = opt.code;
+      input.dataset.price = opt.price;
+      input.style.marginLeft = '12px';
+      input.onchange = updateSelection;
+      row.appendChild(left);
+      row.appendChild(right);
+      row.appendChild(input);
+      optionsArea.appendChild(row);
+    });
+  } else if(svc.selectType === 'complex' && id === 'botox'){
+    // botox special: target (lips/chin), product, anesthesia
+    // target radio
+    const targetWrap = document.createElement('div');
+    targetWrap.style.marginBottom='8px';
+    targetWrap.innerHTML = `<div style="font-weight:700;margin-bottom:8px">Цель процедуры</div>`;
+    ['Губы','Подбородок'].forEach(t=>{
+      const idRadio = `bot_target_${t}`;
+      const r = document.createElement('label');
+      r.style.display='block'; r.style.marginBottom='6px';
+      r.innerHTML = `<input type="radio" name="bot_target" value="${t}" onchange="updateSelection()"> ${t}`;
+      targetWrap.appendChild(r);
+    });
+    optionsArea.appendChild(targetWrap);
+
+    // product select
+    const prodWrap = document.createElement('div');
+    prodWrap.style.marginTop='8px';
+    prodWrap.innerHTML = `<div style="font-weight:700;margin-bottom:6px">Препарат</div>`;
+    BOTOX_PRODUCTS.forEach(p=>{
+      const r = document.createElement('label');
+      r.style.display='block'; r.style.marginBottom='6px';
+      r.innerHTML = `<input type="radio" name="bot_product" value="${p.code}" data-info='${JSON.stringify(p)}' onchange="updateSelection()"> ${p.label} — (губы ${p.priceGub} сом, подбородок ${p.priceChin} сом)`;
+      prodWrap.appendChild(r);
+    });
+    optionsArea.appendChild(prodWrap);
+
+    // anesthesia
+    const anWrap = document.createElement('div');
+    anWrap.style.marginTop='8px';
+    anWrap.innerHTML = `<div style="font-weight:700;margin-bottom:6px">Анестезия</div>`;
+    ANESTHESIA.forEach(a=>{
+      const r = document.createElement('label');
+      r.style.display='block'; r.style.marginBottom='6px';
+      r.innerHTML = `<input type="radio" name="bot_ane" value="${a.code}" data-add="${a.add}" onchange="updateSelection()"> ${a.label} — +${a.add} сом`;
+      anWrap.appendChild(r);
+    });
+    optionsArea.appendChild(anWrap);
+  } else if(svc.selectType === 'massage'){
+    // massage: choose type (radio), duration (select), oil (select)
+    const typeWrap = document.createElement('div');
+    typeWrap.innerHTML = `<div style="font-weight:700;margin-bottom:6px">Вид массажа</div>`;
+    svc.options.forEach(opt=>{
+      const r = document.createElement('label');
+      r.style.display='block';r.style.marginBottom='6px';
+      r.innerHTML = `<input type="radio" name="mass_type" value="${opt.code}" data-base="${opt.basePrice}" onchange="updateSelection()"> ${opt.label} — ${opt.basePrice} сом/час`;
+      typeWrap.appendChild(r);
+    });
+    optionsArea.appendChild(typeWrap);
+
+    const durationWrap = document.createElement('div');
+    durationWrap.style.marginTop='8px';
+    durationWrap.innerHTML = `<div style="font-weight:700;margin-bottom:6px">Длительность</div>`;
+    const selDur = document.createElement('select');
+    selDur.id = 'mass_duration';
+    SERVICES.massage.durations.forEach(d=>{
+      const optEl = document.createElement('option');
+      optEl.value = d.hours; optEl.dataset.mult = d.mult;
+      optEl.textContent = `${d.hours} ч — множитель ${d.mult}`;
+      selDur.appendChild(optEl);
+    });
+    selDur.onchange = updateSelection;
+    durationWrap.appendChild(selDur);
+    optionsArea.appendChild(durationWrap);
+
+    const oilWrap = document.createElement('div');
+    oilWrap.style.marginTop='8px';
+    oilWrap.innerHTML = `<div style="font-weight:700;margin-bottom:6px">Масло</div>`;
+    const selOil = document.createElement('select');
+    selOil.id = 'mass_oil';
+    SERVICES.massage.oils.forEach(o=>{
+      const optEl = document.createElement('option');
+      optEl.value = o.code; optEl.dataset.add = o.add;
+      optEl.textContent = `${o.label} — +${o.add} сом`;
+      selOil.appendChild(optEl);
+    });
+    selOil.onchange = updateSelection;
+    oilWrap.appendChild(selOil);
+    optionsArea.appendChild(oilWrap);
+
+  } else if(svc.selectType === 'single' && svc.options.length === 0){
+    // no options, just show base info
+    optionsArea.innerHTML = `<div class="small">Выберите в форме бронирования или нажмите «Выбрать и открыть форму записи»</div>`;
+  } else {
+    // fallback show modal with info
+    openModal(svc.title, svc.description);
+  }
+
+  // show detail panel
+  detailWrapper.style.display = 'block';
+  // scroll to panel (on mobile)
+  detailWrapper.scrollIntoView({behavior:'smooth',block:'center'});
+  updatePriceSummary();
+}
+
+// Close detail panel
+function closeDetail(){
+  currentService = null;
+  detailWrapper.style.display = 'none';
+  optionsArea.innerHTML = '';
+  priceSummary.textContent = '';
+}
+
+// Update selection summary & price when options change
+function updateSelection(){
+  if(!currentService) return;
+  const svc = SERVICES[currentService];
+  let total = 0;
+  const selected = [];
+
+  if(svc.selectType === 'multiple' || svc.selectType === 'single'){
+    const inputs = optionsArea.querySelectorAll('input[type="'+(svc.selectType==='multiple'?'checkbox':'radio')+'"]');
+    inputs.forEach(i=>{
+      if(i.checked){
+        selected.push(i.value);
+        total += Number(i.dataset.price || 0);
+      }
+    });
+  } else if(svc.selectType === 'complex' && currentService === 'botox'){
+    // collect target
+    const target = optionsArea.querySelector('input[name="bot_target"]:checked');
+    const product = optionsArea.querySelector('input[name="bot_product"]:checked');
+    const ane = optionsArea.querySelector('input[name="bot_ane"]:checked');
+    if(target && product){
+      const prodData = JSON.parse(product.dataset.info);
+      const price = (target.value === 'Губы') ? prodData.priceGub : prodData.priceChin;
+      total += Number(price);
+      selected.push(target.value + ' — ' + product.nextSibling.textContent.trim());
+      selectionState.extra.product = prodData.label;
+      selectionState.extra.target = target.value;
+    }
+    if(ane){
+      total += Number(ane.dataset.add || 0);
+      selected.push('Анестезия: ' + ane.nextSibling.textContent.trim());
+    }
+  } else if(svc.selectType === 'massage'){
+    const chosenType = optionsArea.querySelector('input[name="mass_type"]:checked');
+    const durEl = document.getElementById('mass_duration');
+    const oilEl = document.getElementById('mass_oil');
+    if(chosenType){
+      const base = Number(chosenType.dataset.base || 0);
+      const mult = Number(durEl.options[durEl.selectedIndex].dataset.mult || 1);
+      const oilAdd = Number(oilEl.options[oilEl.selectedIndex].dataset.add || 0);
+      total += Math.round(base * mult + oilAdd);
+      selected.push(chosenType.nextSibling ? chosenType.nextSibling.textContent.trim() : chosenType.value);
+      selected.push(`${durEl.value} ч`);
+      selected.push(oilEl.options[oilEl.selectedIndex].textContent);
+      // store extras
+      selectionState.extra.duration = Number(durEl.value);
+      selectionState.extra.oil = oilEl.value;
+    } else {
+      // nothing chosen yet
+    }
+  }
+
+  // Update selectionState
+  selectionState.options = selected;
+  selectionState.price = total;
+
+  // Update price summary
+  priceSummary.textContent = total ? `${total} сом` : '';
+  // update booking fields preview
+  chosenServiceInput.value = SERVICES[currentService].title;
+  chosenDetailsInput.value = selected.join('; ');
+}
+
+// Add selection to booking form fields and open booking
+function addToBooking(){
+  if(!currentService) return alert('Выберите опции перед записью.');
+  // ensure updateSelection called
+  updateSelection();
+  if(selectionState.price === 0 && (SERVICES[currentService].options || []).length>0){
+    // if options exist but not selected, warn
+    if(!confirm('Вы не выбрали опции — хотите продолжить без дополнительных опций?')) return;
+  }
+  // Fill booking inputs
+  chosenServiceInput.value = SERVICES[currentService].title;
+  chosenDetailsInput.value = (selectionState.options && selectionState.options.length) ? selectionState.options.join('; ') : '';
+  // Focus on booking date
+  document.getElementById('date').focus();
+  // scroll to booking form
+  document.getElementById('bookingCard').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+// Modal support (fallback)
+const modalOverlay = document.getElementById('modalOverlay');
+function openModal(title, html){
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalContent').innerHTML = html;
+  modalOverlay.style.display = 'flex';
+}
+function closeModal(){ modalOverlay.style.display = 'none'; }
+
+// Booking form handling (save to localStorage)
+const bookingForm = document.getElementById('bookingForm');
+bookingForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  const rec = {
+    name: document.getElementById('clientName').value.trim(),
+    service: document.getElementById('chosenService').value || document.getElementById('serviceListSelect')?.value || '',
+    details: document.getElementById('chosenDetails').value || '',
+    date: document.getElementById('date').value,
+    time: document.getElementById('time').value,
+    price: selectionState.price || 0,
+    createdAt: new Date().toISOString()
+  };
+  if(!rec.name || !rec.service || !rec.date || !rec.time) return alert('Заполните имя, услугу, дату и время.');
+  const arr = JSON.parse(localStorage.getItem('bellacare_bookings')||'[]');
+  arr.push(rec);
+  localStorage.setItem('bellacare_bookings', JSON.stringify(arr));
+  alert('Бронирование сохранено ✅');
+  // reset form except keep chosen service?
+  bookingForm.reset();
+  chosenServiceInput.value = '';
+  chosenDetailsInput.value = '';
+  selectionState = {};
+  closeDetail();
+  loadBookingsToAdmin();
+});
+
+// Admin panel functions
+function toggleAdminPanel(){
+  const el = document.getElementById('adminPanel');
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+  loadBookingsToAdmin();
+}
+function loadBookingsToAdmin(){
+  const tbody = document.querySelector('#bookingsTable tbody');
+  const arr = JSON.parse(localStorage.getItem('bellacare_bookings')||'[]');
+  tbody.innerHTML = '';
+  arr.forEach(r=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${r.name}</td><td>${r.service}</td><td style="max-width:160px">${r.details}</td><td>${r.date}</td><td>${r.time}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+function clearBookings(){
+  if(!confirm('Удалить все записи?')) return;
+  localStorage.removeItem('bellacare_bookings');
+  loadBookingsToAdmin();
+  alert('Записи удалены');
+}
+
+// initialize: nothing selected
+closeDetail();
+loadBookingsToAdmin();
+
+// Accessibility: allow clicking outside the detail to close
+document.addEventListener('click', function(e){
+  const inside = e.target.closest('.service-card') || e.target.closest('.detail-panel') || e.target.closest('.modal');
+  // if clicked outside left services list and panel, close panel
+  if(!inside && currentService){
+    closeDetail();
+  }
+});
+</script>
+<br>
+<!-- === Форма добавления отзывов (вставить перед </main> или перед </body>) === -->
+<section id="reviewFormSection" style="margin-top:18px">
+  <h3 style="margin:0 0 12px;color:var(--accent)">Оставить отзыв</h3>
+  <div class="booking" style="padding:12px">
+    <label>Ваше имя</label>
+    <input id="rev_name" type="text" placeholder="Имя или псевдоним">
+
+    <label>Отзыв</label>
+    <textarea id="rev_text" rows="3" placeholder="Ваш отзыв..."></textarea>
+
+    <label style="margin-top:8px">Услуга (необязательно)</label>
+    <select id="rev_service" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e9dbe3;background:#fff;margin-top:6px">
+      <option value="">— без привязки —</option>
+    </select>
+
+    <div style="display:flex;gap:8px;align-items:center;margin-top:12px">
+      <button id="rev_submit" class="btn" style="background:var(--accent);color:#fff;border:none;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer">Отправить отзыв</button>
+      <div style="margin-left:auto;font-size:13px;color:var(--muted)">Отзыв будет опубликован мгновенно (локально)</div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  const REV_KEY = 'bellacare_reviews';
+  const reviewsEl = document.getElementById('reviews');
+  const nameEl = document.getElementById('rev_name');
+  const textEl = document.getElementById('rev_text');
+  const servSel = document.getElementById('rev_service');
+  const submitBtn = document.getElementById('rev_submit');
+
+  // Populate service select from SERVICES (если SERVICES есть)
+  if(window.SERVICES){
+    Object.values(SERVICES).forEach(s=>{
+      const opt = document.createElement('option');
+      opt.value = s.title;
+      opt.textContent = s.title;
+      servSel.appendChild(opt);
+    });
+  }
+
+  // Загрузить сохранённые отзывы из localStorage
+  function loadStored(){ return JSON.parse(localStorage.getItem(REV_KEY) || '[]'); }
+  function saveStored(arr){ localStorage.setItem(REV_KEY, JSON.stringify(arr)); }
+
+  // Простейшая экранизация HTML для безопасности
+  function esc(s){ return String(s||'').replace(/[&<>"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+
+  // Отрисовать сохранённые отзывы под существующими — все локальные блоки помечаем data-local="true"
+  function renderStored(){
+    // Удаляем ранее добавленные локально отзывы (чтобы не дублировать)
+    reviewsEl.querySelectorAll('[data-local="true"]').forEach(n=>n.remove());
+    const arr = loadStored();
+    // Добавляем в конец (старые — ниже, новые будут первыми в массиве)
+    arr.forEach(r=>{
+      const d = document.createElement('div');
+      d.className = 'review';
+      d.dataset.local = 'true';
+      const when = new Date(r.createdAt).toLocaleString();
+      d.innerHTML = `<div>${esc(r.text)}</div>
+        <div style="margin-top:8px;font-weight:700">— ${esc(r.name || 'Аноним')}
+          <span style="font-weight:600;color:var(--muted);margin-left:8px">${esc(r.service || '')}</span>
+          <span style="margin-left:8px;font-size:12px;color:var(--muted)">${esc(when)}</span>
+        </div>`;
+      // добавляем в конец блока отзывов
+      reviewsEl.appendChild(d);
+    });
+  }
+
+  // Обработчик отправки — optimistic UI + сохранение в localStorage
+  submitBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    const name = (nameEl.value || 'Аноним').trim();
+    const text = (textEl.value || '').trim();
+    const service = servSel.value || '';
+    if(!text) return alert('Пожалуйста, напишите текст отзыва.');
+    const rec = { name, text, service, createdAt: new Date().toISOString() };
+    const arr = loadStored();
+    arr.unshift(rec); // новые отзывы первыми
+    saveStored(arr);
+    renderStored();    // показываем сразу
+    // очистка формы
+    nameEl.value = '';
+    textEl.value = '';
+    servSel.value = '';
+    // небольшое уведомление
+    try{ window.navigator?.vibrate?.(50); }catch(e){}
+    alert('Спасибо — отзыв опубликован локально ✅');
+  });
+
+  // Инициализация: отрисовать сохранённые отзывы при загрузке
+  renderStored();
+
+  // Дополнительно: обеспечить, чтобы локальные отзывы не терялись при очистке localStorage в админке
+  // (если в другом месте используется тот же ключ, поведение предсказуемо — здесь лишь чтение/запись)
+})();
+</script>
+<!-- === Конец блока отзывов === -->
+<br>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
